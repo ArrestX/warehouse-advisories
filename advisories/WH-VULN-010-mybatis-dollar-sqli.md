@@ -48,3 +48,7 @@ Use `#{id}`.
 ## References
 
 - `POC_VERIFICATION_REPORT.md` §10
+
+## Evidence (auto-captured)
+
+![WH-VULN-010-deletePermission.png](./screenshots/WH-VULN-010-deletePermission.png)

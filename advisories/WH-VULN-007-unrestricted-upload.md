@@ -45,3 +45,7 @@ Whitelist extensions; verify magic bytes; neutral stored names.
 ## References
 
 - `POC_VERIFICATION_REPORT.md` §7
+
+## Evidence (auto-captured)
+
+![WH-VULN-007-uploadFile.png](./screenshots/WH-VULN-007-uploadFile.png)

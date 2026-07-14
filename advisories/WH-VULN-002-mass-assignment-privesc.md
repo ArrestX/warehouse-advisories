@@ -43,3 +43,9 @@ Whitelist fields for profile updates. Never take `type` / `pwd` / `salt` from th
 ## References
 
 - `POC_VERIFICATION_REPORT.md` §2
+
+## Evidence (auto-captured)
+
+![WH-VULN-002-mass-assignment.png](./screenshots/WH-VULN-002-mass-assignment.png)
+
+![WH-VULN-002-getNowUser.png](./screenshots/WH-VULN-002-getNowUser.png)

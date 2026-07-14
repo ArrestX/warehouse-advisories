@@ -42,3 +42,7 @@ RBAC bypass. Stacks with WH-VULN-001 for full admin.
 ## References
 
 - `POC_VERIFICATION_REPORT.md` §3
+
+## Evidence (auto-captured)
+
+![WH-VULN-003-saveUserRole.png](./screenshots/WH-VULN-003-saveUserRole.png)

@@ -42,3 +42,9 @@ Session theft / actions as the victim browser user.
 ## References
 
 - `POC_VERIFICATION_REPORT.md` §6
+
+## Evidence (auto-captured)
+
+![WH-VULN-006-addNotice.png](./screenshots/WH-VULN-006-addNotice.png)
+
+![WH-VULN-006-loadNoticeById.png](./screenshots/WH-VULN-006-loadNoticeById.png)

@@ -55,3 +55,7 @@ Put `@RequiresPermissions` on sensitive endpoints to match `sys_permission.perco
 
 - `SECURITY_AUDIT_REPORT.md` §VULN-001
 - `POC_VERIFICATION_REPORT.md` §1
+
+## Evidence (auto-captured)
+
+![WH-VULN-001-deleteUser.png](./screenshots/WH-VULN-001-deleteUser.png)

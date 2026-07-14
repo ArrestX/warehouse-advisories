@@ -48,3 +48,7 @@ Offline cracking of all leaked hashes (weak KDF).
 ## References
 
 - `POC_VERIFICATION_REPORT.md` §5
+
+## Evidence (auto-captured)
+
+![WH-VULN-005-loadAllUser.png](./screenshots/WH-VULN-005-loadAllUser.png)

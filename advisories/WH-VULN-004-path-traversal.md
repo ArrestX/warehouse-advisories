@@ -44,3 +44,7 @@ Read files the JVM can open (configs, creds, sources).
 ## References
 
 - `POC_VERIFICATION_REPORT.md` §4
+
+## Evidence (auto-captured)
+
+![WH-VULN-004-path-traversal.png](./screenshots/WH-VULN-004-path-traversal.png)

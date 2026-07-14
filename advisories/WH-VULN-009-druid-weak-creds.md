@@ -42,3 +42,7 @@ Disable in prod, or strong password + IP allowlist.
 ## References
 
 - `POC_VERIFICATION_REPORT.md` §9
+
+## Evidence (auto-captured)
+
+![WH-VULN-009-druid.png](./screenshots/WH-VULN-009-druid.png)

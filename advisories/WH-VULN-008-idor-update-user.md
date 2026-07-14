@@ -44,3 +44,9 @@ Force `id` from session server-side; reject mismatches.
 ## References
 
 - `POC_VERIFICATION_REPORT.md` §8
+
+## Evidence (auto-captured)
+
+![WH-VULN-008-updateUserInfo.png](./screenshots/WH-VULN-008-updateUserInfo.png)
+
+![WH-VULN-008-loadUserById.png](./screenshots/WH-VULN-008-loadUserById.png)
