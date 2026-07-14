@@ -32,6 +32,10 @@ id=4&type=0&available=1
 
 Expected: `{"code":200,"msg":"修改成功"}`. User `lisi` (id=4) gets `type=0`.
 
+![updateUser](./screenshots/WH-VULN-002-mass-assignment.png)
+
+![getNowUser](./screenshots/WH-VULN-002-getNowUser.png)
+
 ## Impact
 
 Self-promotion to super admin without role APIs.
@@ -43,9 +47,3 @@ Whitelist fields for profile updates. Never take `type` / `pwd` / `salt` from th
 ## References
 
 - `POC_VERIFICATION_REPORT.md` §2
-
-## Evidence (auto-captured)
-
-![WH-VULN-002-mass-assignment.png](./screenshots/WH-VULN-002-mass-assignment.png)
-
-![WH-VULN-002-getNowUser.png](./screenshots/WH-VULN-002-getNowUser.png)

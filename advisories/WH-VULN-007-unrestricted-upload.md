@@ -34,6 +34,8 @@ Content-Type: image/svg+xml
 
 Expected: JSON with a stored `path` ending in `.svg` / `_temp`.
 
+![uploadFile](./screenshots/WH-VULN-007-uploadFile.png)
+
 ## Impact
 
 Hostile content (SVG/HTML) on disk; XSS or worse if later served as executable content.
@@ -45,7 +47,3 @@ Whitelist extensions; verify magic bytes; neutral stored names.
 ## References
 
 - `POC_VERIFICATION_REPORT.md` §7
-
-## Evidence (auto-captured)
-
-![WH-VULN-007-uploadFile.png](./screenshots/WH-VULN-007-uploadFile.png)

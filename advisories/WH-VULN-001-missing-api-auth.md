@@ -43,6 +43,8 @@ Connection: close
 
 Expected: `{"code":200,"msg":"删除成功"}`
 
+![deleteUser](./screenshots/WH-VULN-001-deleteUser.png)
+
 ## Impact
 
 Low-priv account can run admin actions (delete users, assign roles, wipe cache, etc.).
@@ -55,7 +57,3 @@ Put `@RequiresPermissions` on sensitive endpoints to match `sys_permission.perco
 
 - `SECURITY_AUDIT_REPORT.md` §VULN-001
 - `POC_VERIFICATION_REPORT.md` §1
-
-## Evidence (auto-captured)
-
-![WH-VULN-001-deleteUser.png](./screenshots/WH-VULN-001-deleteUser.png)

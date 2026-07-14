@@ -31,6 +31,10 @@ title=%3Cimg%20src%3Dx%20onerror%3Dalert(document.cookie)%3E&content=%3Cscript%3
 
 Trigger: open workbench `/sys/toDeskManager` and open the notice.
 
+![addNotice](./screenshots/WH-VULN-006-addNotice.png)
+
+![loadNoticeById](./screenshots/WH-VULN-006-loadNoticeById.png)
+
 ## Impact
 
 Session theft / actions as the victim browser user.
@@ -42,9 +46,3 @@ Session theft / actions as the victim browser user.
 ## References
 
 - `POC_VERIFICATION_REPORT.md` §6
-
-## Evidence (auto-captured)
-
-![WH-VULN-006-addNotice.png](./screenshots/WH-VULN-006-addNotice.png)
-
-![WH-VULN-006-loadNoticeById.png](./screenshots/WH-VULN-006-loadNoticeById.png)

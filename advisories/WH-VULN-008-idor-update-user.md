@@ -33,6 +33,10 @@ id=1&name=IDOR_POC_TEST&remark=poc
 
 Expected: `{"code":200,"msg":"修改成功"}`
 
+![updateUserInfo](./screenshots/WH-VULN-008-updateUserInfo.png)
+
+![loadUserById](./screenshots/WH-VULN-008-loadUserById.png)
+
 ## Impact
 
 Change other users’ profile / avatar fields.
@@ -44,9 +48,3 @@ Force `id` from session server-side; reject mismatches.
 ## References
 
 - `POC_VERIFICATION_REPORT.md` §8
-
-## Evidence (auto-captured)
-
-![WH-VULN-008-updateUserInfo.png](./screenshots/WH-VULN-008-updateUserInfo.png)
-
-![WH-VULN-008-loadUserById.png](./screenshots/WH-VULN-008-loadUserById.png)

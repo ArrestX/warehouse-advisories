@@ -37,6 +37,8 @@ Connection: close
 
 Expected: each user row includes `"pwd"` and `"salt"`.
 
+![loadAllUser](./screenshots/WH-VULN-005-loadAllUser.png)
+
 ## Impact
 
 Offline cracking of all leaked hashes (weak KDF).
@@ -48,7 +50,3 @@ Offline cracking of all leaked hashes (weak KDF).
 ## References
 
 - `POC_VERIFICATION_REPORT.md` §5
-
-## Evidence (auto-captured)
-
-![WH-VULN-005-loadAllUser.png](./screenshots/WH-VULN-005-loadAllUser.png)

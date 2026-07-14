@@ -34,8 +34,10 @@ Content-Type: application/x-www-form-urlencoded
 Cookie: JSESSIONID=VALID_SESSION
 Connection: close
 
-id=51
+id=52
 ```
+
+![deletePermission](./screenshots/WH-VULN-010-deletePermission.png)
 
 ## Impact
 
@@ -48,7 +50,3 @@ Use `#{id}`.
 ## References
 
 - `POC_VERIFICATION_REPORT.md` §10
-
-## Evidence (auto-captured)
-
-![WH-VULN-010-deletePermission.png](./screenshots/WH-VULN-010-deletePermission.png)
