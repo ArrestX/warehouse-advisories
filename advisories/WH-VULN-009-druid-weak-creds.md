@@ -1,31 +1,23 @@
-# Warehouse — Druid Monitor Weak Credentials (WH-VULN-009)
+# Warehouse — Druid Console Weak Creds (WH-VULN-009)
 
 | Field | Value |
 |-------|-------|
-| **Vendor** | yeqifu |
-| **Product** | Warehouse 仓库管理系统 |
-| **Version** | 0.0.1-SNAPSHOT |
-| **Type** | Information Disclosure / Weak Credentials |
-| **CWE** | CWE-798, CWE-200 |
-| **Authentication** | Low — Shiro session + Druid `root/123456` |
+| Vendor | yeqifu |
+| Product | Warehouse |
+| Version | 0.0.1-SNAPSHOT |
+| Type | Weak Credentials / Info Disclosure |
+| CWE | CWE-798, CWE-200 |
+| Auth | Shiro session + Druid `root` / `123456` |
 
 ## Summary
 
-Alibaba Druid `stat-view-servlet` is enabled at `/druid/*` with default credentials `root/123456` (same as MySQL config). After obtaining any Shiro session, attackers can access SQL monitoring, connection info, and session data.
+Druid `stat-view-servlet` is on at `/druid/*` with `root` / `123456` (same pattern as the DB password in lab configs). Any Shiro session can open the monitor after that login.
 
-## Configuration
+## Config
 
-**File:** `application.yml`
+`application.yml` — `stat-view-servlet.enabled: true`, hardcoded username/password.
 
-```yaml
-stat-view-servlet:
-  enabled: true
-  login-username: root
-  login-password: 123456
-  url-pattern: /druid/*
-```
-
-## Proof of Concept
+## PoC
 
 ```http
 GET /druid/index.html HTTP/1.1
@@ -37,15 +29,15 @@ Connection: close
 
 ```
 
-Login to Druid UI with `root` / `123456`.
+UI login: `root` / `123456`.
 
 ## Impact
 
-SQL statement disclosure, database connection metadata, potential session enumeration.
+SQL / connection metadata exposure via the monitor UI.
 
-## Remediation
+## Fix
 
-Disable `stat-view-servlet` in production; use strong credentials and IP allowlist if required.
+Disable in prod, or strong password + IP allowlist.
 
 ## References
 

@@ -1,21 +1,19 @@
-# Warehouse — MyBatis `${}` SQL Interpolation (WH-VULN-010)
+# Warehouse — MyBatis `${}` Interpolation (WH-VULN-010)
 
 | Field | Value |
 |-------|-------|
-| **Vendor** | yeqifu |
-| **Product** | Warehouse 仓库管理系统 |
-| **Version** | 0.0.1-SNAPSHOT |
-| **Type** | SQL Injection (latent / limited exploitability) |
-| **CWE** | CWE-89 |
-| **Authentication** | Low — any authenticated user |
+| Vendor | yeqifu |
+| Product | Warehouse |
+| Version | 0.0.1-SNAPSHOT |
+| Type | SQL Injection (latent) |
+| CWE | CWE-89 |
+| Auth | Any logged-in user |
 
 ## Summary
 
-`PermissionMapper.xml` uses `${id}` string interpolation instead of `#{id}` parameterized binding when deleting role-permission mappings. The entry point passes `Integer` from `deletePermission`, limiting practical injection via HTTP, but the pattern is unsafe and would be exploitable if `id` type or call path changes.
+`PermissionMapper.xml` deletes with `pid = ${id}` instead of `#{id}`. HTTP entry passes an `Integer`, so classic string SQLi was not proven in lab — the mapper pattern is still wrong.
 
-## Vulnerable code
-
-**File:** `src/main/resources/mapper/sys/PermissionMapper.xml`
+## Code
 
 ```xml
 <delete id="deleteRolePermissionByPid">
@@ -23,30 +21,29 @@
 </delete>
 ```
 
-**Caller:** `PermissionServiceImpl.removeById()` → `PermissionController.deletePermission`
+Caller: `PermissionServiceImpl.removeById` ← `deletePermission`.
 
-## Proof of Concept
+## PoC
 
-Demonstrate unsafe SQL pattern via authorized delete (not injection):
+Shows the delete path fires (unsafe pattern / authz overlap with WH-VULN-001), not string injection:
 
 ```http
 POST /permission/deletePermission HTTP/1.1
 Host: TARGET
 Content-Type: application/x-www-form-urlencoded
 Cookie: JSESSIONID=VALID_SESSION
-Content-Length: 5
 Connection: close
 
-id=52
+id=51
 ```
 
 ## Impact
 
-Latent SQL injection risk; defense-in-depth failure.
+Latent SQLi if typing or call paths change; should not ship `${}` for IDs.
 
-## Remediation
+## Fix
 
-Replace `${id}` with `#{id}`.
+Use `#{id}`.
 
 ## References
 

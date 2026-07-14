@@ -1,25 +1,19 @@
-# Warehouse — Unrestricted File Upload (WH-VULN-007)
+# Warehouse — Unrestricted Upload (WH-VULN-007)
 
 | Field | Value |
 |-------|-------|
-| **Vendor** | yeqifu |
-| **Product** | Warehouse 仓库管理系统 |
-| **Version** | 0.0.1-SNAPSHOT |
-| **Type** | Unrestricted Upload |
-| **CWE** | CWE-434 |
-| **Authentication** | Low — any authenticated user |
+| Vendor | yeqifu |
+| Product | Warehouse |
+| Version | 0.0.1-SNAPSHOT |
+| Type | Unrestricted Upload |
+| CWE | CWE-434 |
+| Auth | Any logged-in user |
 
 ## Summary
 
-`POST /file/uploadFile` accepts any file extension and content type. The server preserves the original suffix in `createNewFileName()` (UUID + original extension) and writes to `UPLOAD_PATH/yyyy-MM-dd/`.
+`POST /file/uploadFile` keeps the original extension. No type whitelist or magic-byte check. Multipart max ~1MB.
 
-## Vulnerable code
-
-**File:** `FileController.java:29-54`, `AppFileUtils.java:47-51`
-
-No whitelist, no magic-byte validation. Spring `multipart` limit: 1MB.
-
-## Proof of Concept
+## PoC
 
 ```http
 POST /file/uploadFile HTTP/1.1
@@ -38,15 +32,15 @@ Content-Type: image/svg+xml
 
 ```
 
-**Expected:** `{"path":"2026-06-10/XXXXXXXX.svg_temp"}`
+Expected: JSON with a stored `path` ending in `.svg` / `_temp`.
 
 ## Impact
 
-Upload of malicious content (SVG/HTML); combined with path misconfiguration or future web exposure could lead to XSS or code execution.
+Hostile content (SVG/HTML) on disk; XSS or worse if later served as executable content.
 
-## Remediation
+## Fix
 
-Extension whitelist (jpg/png/gif only); verify file magic bytes; store with content-neutral names.
+Whitelist extensions; verify magic bytes; neutral stored names.
 
 ## References
 
